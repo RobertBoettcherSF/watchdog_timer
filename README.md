@@ -2,6 +2,16 @@
 
 A **safety-critical watchdog timer** implementation in **Ada/SPARK** for embedded and real-time systems. This package ensures that a system or process is functioning correctly by requiring periodic "kicks" (resets). If the watchdog is not kicked within a configured timeout period, it triggers a safety action (e.g., system reset, logging, or shutdown).
 
+## Contents
+
+- [Features](#features)
+- [Files](#files)
+- [Usage](#usage)
+- [Compilation](#compilation)
+- [API Reference](#api-reference)
+- [License](#license)
+- [Contributing](#contributing)
+
 ## Features
 
 - **Configurable Timeout**: Set the maximum allowed time between kicks.
