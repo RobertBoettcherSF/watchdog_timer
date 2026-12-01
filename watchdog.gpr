@@ -13,24 +13,12 @@ project Watchdog is
    for Object_Dir use "obj";
    for Exec_Dir use "bin";
 
-   --  Main source file
-   for Main use ("watchdog.adb");
+   --  This project is a library of packages; it has no main program,
+   --  so there is no Main attribute (a package body cannot be a main).
 
-   --  Compiler options for safety-critical code
+   --  Compiler options: Ada 2022, all warnings, assertions and runtime checks on
    package Compiler is
-      for Default_Switches ("Ada") use (
-         "-gnatN",  --  No assertions (can be enabled for debugging)
-         "-gnatp",  --  Suppress info messages
-         "-gnatw.e", --  Warn on unreachable code
-         "-gnatw.m", --  Warn on modified but unused variables
-         "-gnatw.u", --  Warn on unused variables
-         "-gnatw.x"  --  Warn on unused exceptions
-      );
+      for Default_Switches ("Ada") use ("-gnat2022", "-gnatwa", "-gnata");
    end Compiler;
-
-   --  Linker options
-   package Linker is
-      for Default_Switches ("Ada") use ("-static");
-   end Linker;
 
 end Watchdog;
